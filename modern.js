@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="intro-label"><span class="eyebrow">À propos</span><span class="intro-line"></span></div>
         <div class="intro-text">
           <h2>Evan Ouairy</h2>
-          <p>PDG de Cevapaysage.</p>
+          <p>Je suis le PDG et le créateur de l’entreprise CEVA Paysage. Passionné par le paysage, j’ai fondé l’entreprise en 2017 pour mettre cette passion au service de vos projets.</p>
           <a class="text-link" href="#contact">Prendre contact <span>↗</span></a>
         </div>
       </section>`);
