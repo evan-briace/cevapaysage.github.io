@@ -25,40 +25,61 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
   }));
 
-  // Présentation de l'histoire de l'entreprise, sans inventer de date de création.
   const intro = document.querySelector('.intro');
-  if (intro && !document.querySelector('#notre-histoire')) {
-    const story = document.createElement('section');
-    story.id = 'notre-histoire';
-    story.className = 'company-story section-pad reveal';
-    story.setAttribute('aria-labelledby', 'company-story-title');
-    story.innerHTML = `
-      <div class="company-story-inner">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Notre histoire</p>
-        <h2 id="company-story-title">Une entreprise née<br>de la passion du <em>paysage.</em></h2>
-        <p class="company-story-lead">Cevapaysage est née de l’envie de mettre le savoir-faire et le goût du travail bien fait au service des espaces extérieurs.</p>
-        <p>Au fil des projets, l’entreprise accompagne ses clients de la maçonnerie au terrassement, jusqu’à la création et à l’entretien des jardins. Chaque réalisation est pensée avec soin, dans le respect des envies, du lieu et de son environnement.</p>
-        <p>Notre ambition : créer des aménagements durables et accueillants, où il fait bon vivre.</p>
-        <a class="text-link" href="#contact">Construisons votre projet ensemble <span>↗</span></a>
+
+  if (intro && !document.querySelector('#evan-ouairy')) {
+    const profile = document.createElement('section');
+    profile.id = 'evan-ouairy';
+    profile.className = 'evan-profile section-pad reveal';
+    profile.setAttribute('aria-labelledby', 'evan-profile-title');
+    profile.innerHTML = `
+      <div class="evan-profile-inner">
+        <div class="evan-profile-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> À propos de moi</p>
+          <h2 id="evan-profile-title">Evan <em>Ouairy</em></h2>
+          <p class="evan-profile-lead">Actuellement étudiant en première année de Bac Pro au Lycée Briacé, je découvre chaque jour les métiers du paysage et du bâtiment.</p>
+          <p>Cette formation me permet d’apprendre les techniques essentielles de l’aménagement extérieur : travailler la terre, préparer les chantiers, réaliser des ouvrages et prendre soin des espaces naturels.</p>
+          <p>Passionné par les jardins, la nature et le travail manuel, je souhaite mettre mes connaissances au service de Cevapaysage et participer à la création d’espaces extérieurs esthétiques, pratiques et durables.</p>
+          <p>À travers chaque projet, j’apprends à allier précision, créativité, écoute et respect de l’environnement.</p>
+          <a class="text-link" href="#contact">Discuter d’un projet <span>↗</span></a>
+        </div>
+        <div class="evan-profile-details" aria-label="Informations sur Evan Ouairy">
+          <article><span>01</span><h3>Ma formation</h3><p>Première année de Bac Pro au Lycée Briacé.</p></article>
+          <article><span>02</span><h3>Mes métiers</h3><p>Paysage, maçonnerie paysagère, terrassement et aménagement extérieur.</p></article>
+          <article><span>03</span><h3>Ma motivation</h3><p>Apprendre, progresser et donner vie à des espaces qui vous ressemblent.</p></article>
+        </div>
       </div>`;
-    intro.insertAdjacentElement('afterend', story);
+
+    const contactSection = document.querySelector('#contact');
+    if (contactSection) contactSection.before(profile);
+    else document.querySelector('main')?.append(profile);
 
     const style = document.createElement('style');
     style.textContent = `
-      .company-story{padding-top:88px;padding-bottom:92px;background:#fffefa}
-      .company-story-inner{max-width:800px;margin:0 auto}
-      .company-story h2{margin:18px 0 22px;color:var(--forest,#263D30);font:800 clamp(38px,5vw,60px)/1.08 var(--font-display,Manrope,sans-serif);letter-spacing:-.045em}
-      .company-story h2 em{color:var(--sage,#66765A)}
-      .company-story p:not(.eyebrow){max-width:720px;color:#5d685e;line-height:1.85}
-      .company-story .company-story-lead{font-size:19px;color:var(--forest,#263D30)!important;font-weight:600}
-      @media(max-width:620px){.company-story{padding:68px 7%}.company-story h2{font-size:40px}}
+      .evan-profile{padding-top:100px;padding-bottom:100px;background:var(--sand,#E9E1D2)}
+      .evan-profile-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:70px;align-items:start}
+      .evan-profile h2{margin:14px 0 20px;color:var(--forest,#263D30);font:800 clamp(42px,5vw,64px)/1.05 var(--font-display,Manrope,sans-serif);letter-spacing:-.045em}
+      .evan-profile h2 em{color:var(--sage,#66765A)}
+      .evan-profile-copy>p:not(.eyebrow){max-width:700px;color:#52604f;line-height:1.82}
+      .evan-profile-copy .evan-profile-lead{font-size:19px;font-weight:600;color:var(--forest,#263D30)!important}
+      .evan-profile-details{display:grid;gap:12px}
+      .evan-profile-details article{padding:22px 24px;background:rgba(248,246,240,.86);border-radius:5px}
+      .evan-profile-details article>span{color:var(--sage,#66765A);font-size:12px;font-weight:800}
+      .evan-profile-details h3{margin:7px 0 6px;font-size:18px;color:var(--forest,#263D30)}
+      .evan-profile-details p{margin:0;color:#626b60;line-height:1.6}
+      @media(max-width:850px){.evan-profile-inner{grid-template-columns:1fr;gap:38px}}
+      @media(max-width:620px){.evan-profile{padding:70px 7%}.evan-profile h2{font-size:43px}}
     `;
     document.head.append(style);
-    const storyLink = document.createElement('a');
-    storyLink.href = '#notre-histoire';
-    storyLink.textContent = 'Notre histoire';
-    const contactLink = nav?.querySelector('.nav-cta');
-    if (contactLink) nav.insertBefore(storyLink, contactLink);
+
+    const profileLink = document.createElement('a');
+    profileLink.href = '#evan-ouairy';
+    profileLink.textContent = 'Evan Ouairy';
+    if (nav) {
+      const storyLink = [...nav.querySelectorAll('a')].find((link) => link.getAttribute('href') === '#notre-histoire');
+      if (storyLink) storyLink.insertAdjacentElement('afterend', profileLink);
+      else nav.insertBefore(profileLink, nav.querySelector('.nav-cta'));
+    }
   }
 
   const phone = '+33610029937';
@@ -97,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     meta.content = 'CEVA Paysage, maçonnerie paysagère et aménagement extérieur à Vallet. Contact : Evan Ouairy, 06 10 02 99 37.';
   });
   const title = document.querySelector('title');
-  if (title) title.textContent = 'CEVA Paysage | Vallet';
+  if (title) title.textContent = 'CEVA Paysage | Evan Ouairy';
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
