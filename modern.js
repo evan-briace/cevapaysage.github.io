@@ -25,6 +25,48 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
   }));
 
+  // Coordonnées actualisées de l’entreprise.
+  const phone = '06 10 02 99 37';
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.href = 'tel:+33610029937';
+    link.textContent = link.textContent.replace(/(?:\+33\s?\(?0?\)?|0)\s?[1-9](?:[\s.-]?\d{2}){4}/g, phone);
+  });
+
+  const address = '20 La Haute Charrouille, 44330 Vallet';
+  const mapSection = document.querySelector('.map-section');
+  if (mapSection) {
+    const description = mapSection.querySelector('.map-copy > p:not(.eyebrow):not(.map-areas)');
+    if (description) description.textContent = `Siège social : ${address}.`;
+    const areas = mapSection.querySelector('.map-areas');
+    if (areas) areas.textContent = address;
+    const query = encodeURIComponent(`${address}, France`);
+    const mapLink = mapSection.querySelector('.text-link');
+    if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+    const mapFrame = mapSection.querySelector('iframe');
+    if (mapFrame) {
+      mapFrame.src = `https://maps.google.com/maps?q=${query}&output=embed`;
+      mapFrame.title = `Carte du siège social de CEVA Paysage à ${address}`;
+    }
+  }
+
+  const structuredData = document.querySelector('script[type="application/ld+json"]');
+  if (structuredData) {
+    try {
+      const business = JSON.parse(structuredData.textContent);
+      business.telephone = '+33 6 10 02 99 37';
+      business.address = {
+        '@type': 'PostalAddress',
+        streetAddress: '20 La Haute Charrouille',
+        postalCode: '44330',
+        addressLocality: 'Vallet',
+        addressCountry: 'FR'
+      };
+      structuredData.textContent = JSON.stringify(business);
+    } catch (error) {
+      console.error('Les données structurées de contact n’ont pas pu être actualisées.', error);
+    }
+  }
+
   const story = document.querySelector('#notre-histoire');
   if (story) {
     story.innerHTML = `
