@@ -12,15 +12,39 @@ document.addEventListener('DOMContentLoaded', () => {
       menuButton.setAttribute('aria-expanded', 'false');
     }));
 
-    const evanLink = document.createElement('a');
-    evanLink.href = '#evan-ouairy';
-    evanLink.textContent = 'Evan Ouairy';
-    nav.insertBefore(evanLink, nav.querySelector('.nav-cta'));
+    if (!nav.querySelector('a[href="#equipe"]')) {
+      const teamLink = document.createElement('a');
+      teamLink.href = '#equipe';
+      teamLink.textContent = 'Équipe';
+      nav.insertBefore(teamLink, nav.querySelector('.nav-cta'));
+    }
+
+    if (!nav.querySelector('a[href="#evan-ouairy"]')) {
+      const evanLink = document.createElement('a');
+      evanLink.href = '#evan-ouairy';
+      evanLink.textContent = 'Evan Ouairy';
+      nav.insertBefore(evanLink, nav.querySelector('.nav-cta'));
+    }
   }
 
   const hero = document.querySelector('.hero');
-  if (hero && !document.querySelector('#evan-ouairy')) {
-    hero.insertAdjacentHTML('afterend', `
+  if (hero) {
+    if (!document.querySelector('#equipe')) {
+      hero.insertAdjacentHTML('afterend', `
+      <section class="intro section-pad reveal" id="equipe">
+        <div class="intro-label"><span class="eyebrow">Notre équipe</span><span class="intro-line"></span></div>
+        <div class="intro-text">
+          <h2>Une équipe à vos côtés.</h2>
+          <p><strong>10 paysagistes confirmés</strong>, dont <strong>6 maçons</strong>, assurent nos chantiers avec savoir-faire et exigence.</p>
+          <p><strong>4 apprenties</strong> complètent l’équipe, dont <strong>2 en paysage</strong>.</p>
+          <a class="text-link" href="#contact">Rencontrer l’équipe <span>↗</span></a>
+        </div>
+      </section>`);
+    }
+
+    if (!document.querySelector('#evan-ouairy')) {
+      const teamSection = document.querySelector('#equipe');
+      teamSection.insertAdjacentHTML('afterend', `
       <section class="intro section-pad reveal" id="evan-ouairy">
         <div class="intro-label"><span class="eyebrow">À propos</span><span class="intro-line"></span></div>
         <div class="intro-text">
@@ -29,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <a class="text-link" href="#contact">Prendre contact <span>↗</span></a>
         </div>
       </section>`);
+    }
   }
 
   const tabs = [...document.querySelectorAll('.practice-tab')];
@@ -43,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
   }));
 
-  // Coordonnées actualisées de l’entreprise.
   const phone = '06 10 02 99 37';
   document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
     link.href = 'tel:+33610029937';
