@@ -11,6 +11,24 @@ document.addEventListener('DOMContentLoaded', () => {
       nav.classList.remove('is-open');
       menuButton.setAttribute('aria-expanded', 'false');
     }));
+
+    const evanLink = document.createElement('a');
+    evanLink.href = '#evan-ouairy';
+    evanLink.textContent = 'Evan Ouairy';
+    nav.insertBefore(evanLink, nav.querySelector('.nav-cta'));
+  }
+
+  const hero = document.querySelector('.hero');
+  if (hero && !document.querySelector('#evan-ouairy')) {
+    hero.insertAdjacentHTML('afterend', `
+      <section class="intro section-pad reveal" id="evan-ouairy">
+        <div class="intro-label"><span class="eyebrow">À propos</span><span class="intro-line"></span></div>
+        <div class="intro-text">
+          <h2>Evan Ouairy</h2>
+          <p>Présentation de Evan Ouairy, son parcours et son implication au sein de Cevapaysage.</p>
+          <a class="text-link" href="#contact">Prendre contact <span>↗</span></a>
+        </div>
+      </section>`);
   }
 
   const tabs = [...document.querySelectorAll('.practice-tab')];
