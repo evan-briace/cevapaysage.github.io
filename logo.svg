@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">CEVA Paysage</title>
+  <desc id="desc">Illustration d’une maison contemporaine au milieu d’un jardin paysager, avec un chemin sinueux et des feuillages.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94 221 281 111v125" stroke="#263D30" stroke-width="13"/>
+    <path d="m155 187 126-75v37l-126 76z" fill="#66765A" stroke="#263D30" stroke-width="8"/>
+    <path d="m181 210 89-52v98h-89z" fill="#F8F6F0" stroke="#263D30" stroke-width="8"/>
+    <path d="M203 198v58m24-72v72m24-87v87" stroke="#263D30" stroke-width="7"/>
+    <path d="m267 179 110 56-3 87H267z" fill="#F8F6F0" stroke="#263D30" stroke-width="9"/>
+    <path d="M285 201h71v51h-71z" fill="#E9E1D2" stroke="#263D30" stroke-width="7"/>
+    <path d="M95 243h180v25H95zm0 38h112v22H95z" fill="#F8F6F0" stroke="#263D30" stroke-width="8"/>
+    <path d="M125 305c38-31 80-29 122-17 42 13 83 11 121-17 26-18 50-17 70-6-20 39-41 64-73 78-52 23-111 13-162 25-42 10-73 24-105 47-20-32-26-70 27-110z" fill="#66765A" stroke="#263D30" stroke-width="9"/>
+    <path d="M109 390c55-33 103-45 155-43 46 2 93-13 147-50-14 40-38 70-77 90-64 32-132 21-192 53-18-12-29-28-33-50z" fill="#263D30" stroke="#263D30" stroke-width="8"/>
+    <path d="M139 344c48-35 87-42 129-35 24 4 43 2 61-5-26 26-57 37-91 39-33 2-65 8-96 25z" fill="#E9E1D2" stroke="#E9E1D2" stroke-width="4"/>
+    <path d="M137 268c-21-26-28-49-22-70 18 12 30 31 33 53m-17-25c-26-14-40-32-42-53 20 5 37 18 48 39m1-24c-7-27-4-48 11-63 10 18 11 38 3 58m158 87c1-31 12-51 33-61 2 22-4 41-21 58m-2-26c3-26 15-44 37-52 0 20-7 38-25 55m-14-83c-4-25 3-44 20-57 7 19 5 38-7 57" stroke="#66765A" stroke-width="10"/>
+    <path d="M117 197c-17-4-29-14-35-31 17 2 30 10 39 25m-3 32c-18 2-32-4-42-19 18-3 32 2 44 14m200 45c-5-17-2-32 10-44 8 16 7 30-2 45m41-79c-14-10-20-23-18-40 15 9 22 21 22 37" fill="#66765A" stroke="#66765A" stroke-width="5"/>
+  </g>
+  <text x="256" y="456" text-anchor="middle" fill="#263D30" font-family="Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="1">CEVA</text>
+  <text x="256" y="495" text-anchor="middle" fill="#66765A" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="2">PAYSAGE</text>
+</svg>
