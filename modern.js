@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="intro-label"><span class="eyebrow">À propos</span><span class="intro-line"></span></div>
         <div class="intro-text">
           <h2>Evan Ouairy</h2>
-          <p>Présentation de Evan Ouairy, son parcours et son implication au sein de Cevapaysage.</p>
+          <p>PDG de Cevapaysage.</p>
           <a class="text-link" href="#contact">Prendre contact <span>↗</span></a>
         </div>
       </section>`);
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const phone = '06 10 02 99 37';
   document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
     link.href = 'tel:+33610029937';
-    link.textContent = link.textContent.replace(/(?:\+33\s?\(?0?\)?|0)\s?[1-9](?:[\s.-]?\d{2}){4}/g, phone);
+    link.textContent = `${phone} — Evan Ouairy, PDG`;
   });
 
   const address = '20 La Haute Charrouille, 44330 Vallet';
