@@ -25,18 +25,16 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
   }));
 
-  // Contact et secteur géographique fournis par le propriétaire du site.
   const phone = '+33610029937';
   const phoneLabel = '06 10 02 99 37';
-  const locationLabel = 'Vallet 20 — La Haute Charrouillere';
-  const mapQuery = encodeURIComponent('Vallet 20 La Haute Charrouillere');
+  const locationLabel = 'Vallet';
+  const mapQuery = encodeURIComponent('Vallet, France');
 
   document.querySelectorAll('.hero-phone').forEach((link) => {
     link.href = `tel:${phone}`;
     link.textContent = phoneLabel;
     link.setAttribute('aria-label', `Appeler Evan Ouairy au ${phoneLabel}`);
   });
-
   const contactActions = document.querySelector('.contact-actions');
   if (contactActions) {
     contactActions.replaceChildren();
@@ -46,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
     callLink.textContent = `Appeler Evan Ouairy : ${phoneLabel}`;
     contactActions.append(callLink);
   }
-
   const address = document.querySelector('.contact-address');
   if (address) address.textContent = locationLabel;
   const mapAreas = document.querySelector('.map-areas');
@@ -57,33 +54,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mapFrame) mapFrame.src = `https://maps.google.com/maps?q=${mapQuery}&z=11&output=embed`;
   const mapLink = document.querySelector('.map-copy a[href*="google.com/maps"]');
   if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
   const contactIntro = document.querySelector('.contact-side > p');
   if (contactIntro) contactIntro.textContent = `Pour un devis ou une question, contactez Evan Ouairy au ${phoneLabel}.`;
 
-  const structuredData = document.querySelector('script[type="application/ld+json"]');
-  if (structuredData) {
-    try {
-      const business = JSON.parse(structuredData.textContent);
-      business.telephone = phone;
-      business.address = {
-        '@type': 'PostalAddress',
-        streetAddress: 'La Haute Charrouillere',
-        addressLocality: 'Vallet 20',
-        addressCountry: 'FR'
-      };
-      business.areaServed = ['Vallet 20', 'La Haute Charrouillere'];
-      structuredData.textContent = JSON.stringify(business);
-    } catch (error) {
-      console.warn('Impossible de mettre à jour les coordonnées structurées.', error);
-    }
-  }
-
   document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach((meta) => {
-    meta.content = 'CEVA Paysage, travaux de maçonnerie paysagère et aménagement extérieur à Vallet 20 — La Haute Charrouillere. Contact : Evan Ouairy, 06 10 02 99 37.';
+    meta.content = 'CEVA Paysage, maçonnerie paysagère et aménagement extérieur à Vallet. Contact : Evan Ouairy, 06 10 02 99 37.';
   });
   const title = document.querySelector('title');
-  if (title) title.textContent = 'CEVA Paysage | Vallet 20 — La Haute Charrouillere';
+  if (title) title.textContent = 'CEVA Paysage | Vallet';
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
