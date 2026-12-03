@@ -1,0 +1,30 @@
+/* Page dédiée aux prestations de maçonnerie */
+.masonry-page{--masonry-ink:#263d30;--masonry-sand:#e9e1d2}
+.masonry-hero{position:relative;min-height:570px;height:min(690px,76vh);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--masonry-ink)}
+.masonry-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.masonry-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,35,26,.8),rgba(17,35,26,.16))}
+.masonry-hero-content{position:relative;z-index:1;width:min(760px,84%);margin-left:12%}
+.masonry-hero h1{font:800 clamp(3.2rem,7vw,6.6rem)/.98 var(--font-display);letter-spacing:-.06em;margin:20px 0}
+.masonry-hero h1 em,.masonry-heading h2 em,.masonry-cta h2 em{font-family:Georgia,serif;font-weight:400}
+.masonry-hero-content>p:not(.eyebrow){max-width:520px;font-size:1.08rem;line-height:1.8;color:rgba(255,255,255,.82);margin-bottom:28px}
+.button{display:inline-flex;align-items:center;gap:18px;padding:15px 20px;text-decoration:none;font-weight:700;border:1px solid currentColor}
+.button-light{color:#fff}.button span,.text-link span{font-size:1.1em}
+.masonry-services{padding-top:100px;padding-bottom:110px}
+.masonry-heading{max-width:700px;margin-bottom:42px}
+.masonry-heading h2{font:800 clamp(2.5rem,5vw,4.4rem)/1.02 var(--font-display);letter-spacing:-.05em;margin:16px 0}
+.masonry-heading>p:last-child{max-width:620px;color:var(--muted);line-height:1.8}
+.masonry-tabs{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(38,61,48,.2);padding-bottom:14px}
+.masonry-tab{appearance:none;border:1px solid rgba(38,61,48,.24);background:transparent;color:var(--masonry-ink);padding:12px 18px;font:600 1rem var(--font-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.masonry-tab:hover,.masonry-tab:focus-visible{border-color:var(--masonry-ink);outline:2px solid transparent}
+.masonry-tab.is-active{background:var(--masonry-ink);border-color:var(--masonry-ink);color:#fff}
+.masonry-panels{min-height:310px;background:#fff;margin-top:24px;padding:clamp(28px,6vw,64px);border-left:4px solid #66765a}
+.masonry-panel[hidden]{display:none}
+.panel-number{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:#66765a;font-weight:700}
+.panel-number span{color:var(--muted);letter-spacing:.08em}
+.masonry-panel h3{font:800 clamp(2rem,4vw,3rem)/1.1 var(--font-display);letter-spacing:-.04em;margin:22px 0 14px}
+.masonry-panel p{max-width:740px;color:var(--muted);line-height:1.85;margin:0 0 24px}
+.text-link{display:inline-flex;gap:12px;align-items:center;color:var(--masonry-ink);font-weight:700;text-decoration:none;border-bottom:1px solid #66765a;padding-bottom:5px}
+.masonry-cta{padding-top:64px;padding-bottom:64px;background:#263d30;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.masonry-cta h2{font:800 clamp(2rem,4vw,3.8rem)/1.05 var(--font-display);letter-spacing:-.05em;margin:14px 0 0}
+@media(max-width:620px){.masonry-hero{height:620px;min-height:0}.masonry-hero-content{margin-left:7%;width:86%}.masonry-services{padding-top:72px;padding-bottom:76px}.masonry-tabs{display:grid;grid-template-columns:1fr 1fr}.masonry-tab{padding:12px 8px;font-size:.92rem}.masonry-panels{min-height:340px;padding:28px 22px}.masonry-cta{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.masonry-tab{transition:none}}
