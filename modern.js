@@ -3,14 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.main-nav');
 
   if (menuButton && nav) {
-    // Keep the new masonry page discoverable from the existing home-page navigation.
-    if (!nav.querySelector('a[href="maconnerie.html"]')) {
-      const masonryLink = document.createElement('a');
-      masonryLink.href = 'maconnerie.html';
-      masonryLink.textContent = 'Maçonnerie';
-      nav.insertBefore(masonryLink, nav.firstChild);
-    }
-
     menuButton.addEventListener('click', () => {
       const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!isOpen));
@@ -25,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const tabs = Array.from(document.querySelectorAll('.landscape-tab'));
   const activateTab = (tab) => {
     tabs.forEach((item) => {
       const selected = item === tab;
@@ -33,7 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
       item.setAttribute('aria-selected', String(selected));
       item.tabIndex = selected ? 0 : -1;
       const panel = document.getElementById(item.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !selected;
+      if (panel) {
+        panel.hidden = !selected;
+        panel.classList.toggle('is-active', selected);
+      }
     });
   };
 
