@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="modern.css">
   <link rel="stylesheet" href="landscape.css">
+  <link rel="stylesheet" href="realisations.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="CEVA Paysage, accueil"><img class="brand-logo" src="logo.svg" alt="CEVA Paysage"></a>
     <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="maconnerie.html">Maçonnerie</a><a href="#paysage">Paysage</a><a href="#realisations">Réalisations</a><a class="nav-cta" href="#contact">Demander un devis <span>↗</span></a>
+      <a href="maconnerie.html">Maçonnerie</a><a href="#paysage">Paysage</a><a href="#realisations">Réalisations</a><a href="#equipe">Équipe</a><a class="nav-cta" href="#contact">Demander un devis <span>↗</span></a>
     </nav>
   </header>
   <main>
@@ -49,37 +50,29 @@
         <p class="eyebrow"><span class="eyebrow-dot"></span> Aménagement extérieur</p>
         <h2>Votre jardin,<br><em>à votre image.</em></h2>
         <p>Création et entretien de vos espaces extérieurs, avec une attention portée aux détails.</p>
-        <div class="landscape-tabs" role="tablist" aria-label="Services paysagers">
-          <button class="landscape-tab is-active" id="tab-creation" type="button" role="tab" aria-selected="true" aria-controls="panel-creation" tabindex="0">Création</button>
-          <button class="landscape-tab" id="tab-entretien" type="button" role="tab" aria-selected="false" aria-controls="panel-entretien" tabindex="-1">Entretien</button>
-        </div>
-        <div class="landscape-panels">
-          <div class="landscape-panel is-active" id="panel-creation" role="tabpanel" aria-labelledby="tab-creation"><ul><li>Bassins</li><li>Massifs</li><li>Plantations</li><li>Engazonnement</li></ul></div>
-          <div class="landscape-panel" id="panel-entretien" role="tabpanel" aria-labelledby="tab-entretien" hidden><ul><li>Taille</li><li>Tonte</li><li>Taillage de haie</li></ul></div>
-        </div>
+        <div class="landscape-tabs" role="tablist" aria-label="Services paysagers"><button class="landscape-tab is-active" id="tab-creation" type="button" role="tab" aria-selected="true" aria-controls="panel-creation" tabindex="0">Création</button><button class="landscape-tab" id="tab-entretien" type="button" role="tab" aria-selected="false" aria-controls="panel-entretien" tabindex="-1">Entretien</button></div>
+        <div class="landscape-panels"><div class="landscape-panel is-active" id="panel-creation" role="tabpanel" aria-labelledby="tab-creation"><ul><li>Bassins</li><li>Massifs</li><li>Plantations</li><li>Engazonnement</li></ul></div><div class="landscape-panel" id="panel-entretien" role="tabpanel" aria-labelledby="tab-entretien" hidden><ul><li>Taille</li><li>Tonte</li><li>Taillage de haie</li></ul></div></div>
         <a class="text-link" href="#contact">Parler de mon projet <span>↗</span></a>
       </div>
     </section>
 
     <section class="projects-section section-pad" id="realisations">
       <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Chantiers & savoir-faire</p><h2>Nos réalisations</h2></div><p>Une réalisation paysagère par CEVA Paysage.</p></div>
-      <figure class="project-photo project-photo-framed reveal">
-        <span class="frame-leaf frame-leaf-top" aria-hidden="true">◆</span>
-        <span class="frame-leaf frame-leaf-bottom" aria-hidden="true">◆</span>
-        <img src="IMG_0202.png" alt="Réalisation paysagère présentée par CEVA Paysage" loading="lazy">
-        <figcaption>Bassin paysager</figcaption>
-      </figure>
+      <figure class="project-photo project-photo-framed reveal"><span class="frame-leaf frame-leaf-top" aria-hidden="true">◆</span><span class="frame-leaf frame-leaf-bottom" aria-hidden="true">◆</span><img src="IMG_0202.png" alt="Réalisation paysagère présentée par CEVA Paysage" loading="lazy"><figcaption>Bassin paysager</figcaption></figure>
+    </section>
+
+    <section class="team-section section-pad" id="equipe">
+      <div class="team-intro reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> Notre équipe</p><h2>Une équipe à votre écoute.</h2><p>Chez CEVA Paysage, chaque projet est réalisé avec exigence, écoute et proximité. Evan Ouairy vous accompagne personnellement pour imaginer, préparer et concrétiser un extérieur durable et fidèle à vos envies.</p></div>
+      <div class="team-values reveal"><article><span>01</span><h3>Écoute</h3><p>Comprendre vos besoins avant de façonner votre extérieur.</p></article><article><span>02</span><h3>Savoir-faire</h3><p>Une intervention soignée, du terrain jusqu aux finitions.</p></article><article><span>03</span><h3>Proximité</h3><p>Une entreprise locale, engagée auprès de ses clients.</p></article></div>
     </section>
 
     <section class="contact section-pad" id="contact">
       <div class="reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> Contact</p><h2>Parlons de<br>votre projet.</h2></div>
-      <div class="contact-copy reveal">
-        <p>Contactez-nous pour échanger sur votre projet d’aménagement extérieur.</p>
-        <p><strong>Evan Ouairy</strong><br>Dirigeant — CEVA Paysage</p>
-        <p><strong>Siège social</strong><br>20 La Haute Charouillère<br>44330 Vallet</p>
-        <p><a class="text-link" href="tel:+33610029937">06 10 02 99 37 <span>↗</span></a></p>
-        <p><a class="text-link" href="mailto:evan.ouairy@briace.org">evan.ouairy@briace.org <span>↗</span></a></p>
-      </div>
+      <div class="contact-copy reveal"><p>Contactez-nous pour échanger sur votre projet d’aménagement extérieur.</p><p><strong>Evan Ouairy</strong><br>Dirigeant — CEVA Paysage</p><p><strong>Siège social</strong><br>20 La Haute Charouillère<br>44330 Vallet</p><p><a class="text-link" href="tel:+33610029937">06 10 02 99 37 <span>↗</span></a></p><p><a class="text-link" href="mailto:evan.ouairy@briace.org">evan.ouairy@briace.org <span>↗</span></a></p></div>
+    </section>
+
+    <section class="location-section" aria-label="Localisation de CEVA Paysage">
+      <a class="location-card" href="https://www.google.com/maps/search/?api=1&query=20+La+Haute+Charouill%C3%A8re+44330+Vallet" target="_blank" rel="noopener noreferrer"><div class="location-pin" aria-hidden="true"><span></span></div><div><p class="eyebrow"><span class="eyebrow-dot"></span> Nous trouver</p><h2>Vallet, Loire-Atlantique</h2><address>20 La Haute Charouillère<br>44330 Vallet</address><span class="location-link">Ouvrir dans Google Maps ↗</span></div></a>
     </section>
   </main>
   <footer class="site-footer"><a class="brand brand-footer" href="#accueil"><img class="brand-logo" src="logo.svg" alt="CEVA Paysage"></a><span>BTP & aménagement paysager</span><a href="#accueil">Retour en haut ↗</a></footer>
